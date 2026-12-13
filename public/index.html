@@ -43,7 +43,7 @@
 
     .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 64px); }
 
-    header { padding-top: 32px; }
+    header.wrap { padding-top: clamp(24px, 4vh, 40px); padding-bottom: 12px; }
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
       text-decoration: none; font-weight: 600; letter-spacing: -0.01em;
@@ -52,13 +52,14 @@
     .brand .product { color: var(--muted); font-weight: 450; }
     .brand .product::before { content: "/"; margin-right: 10px; opacity: 0.5; }
 
-    main {
+    main.wrap {
       flex: 1;
       display: grid;
       grid-template-columns: 1fr;
       gap: 56px;
       align-content: center;
-      padding: 12vh 0 10vh;
+      padding-top: clamp(48px, 10vh, 104px);
+      padding-bottom: clamp(48px, 10vh, 96px);
     }
     @media (min-width: 900px) {
       main { grid-template-columns: 1.25fr 1fr; gap: clamp(48px, 8vw, 128px); align-items: center; }
