@@ -67,3 +67,7 @@ node_modules/
 
 # dataconnect generated files
 .dataconnect
+
+# Generated signed feed (created by publish-feed.ps1)
+/public/v1/feed.json
+/public/v1/feed.sig
