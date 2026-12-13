@@ -1,7 +1,6 @@
 param(
   [string]$AirBindRoot,
-  [string]$KeyPath = (Join-Path $HOME ".airbind\feed-private.pem"),
-  [switch]$BuildOnly
+  [string]$KeyPath = (Join-Path $HOME ".airbind\feed-private.pem")
 )
 
 $ErrorActionPreference = "Stop"
@@ -60,23 +59,4 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "Signed feed ready at $feedOutput"
-if ($BuildOnly) {
-  return
-}
-
-$firebase = Get-Command firebase -ErrorAction SilentlyContinue
-if ($null -eq $firebase) {
-  throw "Firebase CLI was not found. Install it with 'npm install -g firebase-tools' and log in with 'firebase login'."
-}
-
-Push-Location -LiteralPath $firebaseRoot
-try {
-  & $firebase.Source deploy --only hosting --project $projectId --non-interactive
-  if ($LASTEXITCODE -ne 0) {
-    throw "Firebase Hosting deployment failed with exit code $LASTEXITCODE."
-  }
-} finally {
-  Pop-Location
-}
-
-Write-Host "Published signed feed to $feedUrl"
+Write-Host "Commit public/v1/feed.json and public/v1/feed.sig in the Firebase repository and push to main to trigger Hosting deployment."
