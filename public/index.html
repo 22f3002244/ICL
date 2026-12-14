@@ -4,25 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Block AI: AI blocker extension by AirBind</title>
-  <meta name="description" content="Block AI is a browser extension by AirBind that hides AI features in search results and blocks AI websites in Firefox, Chrome, and Edge.">
+  <meta name="description" content="Block AI is a browser extension by AirBind that hides AI features in search results and blocks AI websites in Firefox, Edge, Opera, and Chrome.">
   <link rel="icon" type="image/png" href="icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --bg: #ffffff;
       --ink: #111318;
       --muted: #666c79;
       --line: #e6e8ec;
       --accent: #16a34a;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e0f12;
-        --ink: #f1f2f4;
-        --muted: #9096a3;
-        --line: #23262d;
-        --accent: #4ade80;
-      }
     }
 
     * { box-sizing: border-box; }
@@ -46,10 +40,14 @@
     header.wrap { padding-top: clamp(24px, 4vh, 40px); padding-bottom: 12px; }
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
-      text-decoration: none; font-weight: 600; letter-spacing: -0.01em;
+      text-decoration: none;
+      font-family: "Chakra Petch", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
     .brand img { width: 26px; height: 26px; border-radius: 6px; }
-    .brand .product { color: var(--muted); font-weight: 450; }
+    .brand > span:first-of-type { font-style: italic; text-transform: uppercase; font-size: 0.95rem; }
+    .brand .product { color: var(--muted); font-weight: 600; text-transform: lowercase; }
     .brand .product::before { content: "/"; margin-right: 10px; opacity: 0.5; }
 
     main.wrap {
@@ -67,10 +65,11 @@
 
     h1 {
       margin: 0 0 20px;
-      font-size: clamp(2.6rem, 7.5vw, 5.75rem);
-      font-weight: 650;
+      font-family: "Chakra Petch", sans-serif;
+      font-size: clamp(2.6rem, 7.2vw, 5.4rem);
+      font-weight: 700;
       line-height: 1.02;
-      letter-spacing: -0.045em;
+      letter-spacing: -0.025em;
       text-wrap: balance;
     }
     .lead { margin: 0; color: var(--muted); max-width: 46ch; font-size: 1.15rem; text-wrap: pretty; }
@@ -114,8 +113,9 @@
     <div class="side">
     <ul class="stores">
       <li data-store="firefox"><span class="row"><span>Firefox</span><span class="status">In review</span></span></li>
-      <li data-store="chrome"><span class="row"><span>Chrome</span><span class="status">Coming soon</span></span></li>
       <li data-store="edge"><span class="row"><span>Edge</span><span class="status">In review</span></span></li>
+      <li data-store="opera"><span class="row"><span>Opera</span><span class="status">In review</span></span></li>
+      <li data-store="chrome"><span class="row"><span>Chrome</span><span class="status">Coming soon</span></span></li>
     </ul>
 
     <ul class="facts">
@@ -142,8 +142,9 @@
     // Paste each approved store URL to make its row a live link.
     const STORE_LINKS = {
       firefox: "", // https://addons.mozilla.org/en-US/firefox/addon/block-ai-by-airbind/
-      chrome: "",  // https://chromewebstore.google.com/detail/...
-      edge: ""     // https://microsoftedge.microsoft.com/addons/detail/...
+      edge: "",    // https://microsoftedge.microsoft.com/addons/detail/...
+      opera: "",   // https://addons.opera.com/en/extensions/details/...
+      chrome: ""   // https://chromewebstore.google.com/detail/...
     };
 
     for (const [key, url] of Object.entries(STORE_LINKS)) {
